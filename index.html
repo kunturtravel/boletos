@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuntur Travel | Vuelos -30% OFF con KAPLEX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f5f3ff;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(-12px) rotate(-1deg); }
+    }
+    .animate-float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-float-alt { animation: floatAlt 5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="text-slate-900 pb-24 md:pb-8 overflow-x-hidden">
+
+  <!-- Barra superior de promoción -->
+  <div class="bg-gradient-to-r from-fuchsia-600 via-violet-600 to-blue-600 text-white text-center text-xs sm:text-sm font-bold py-2 px-4">
+    🔥 PROMO <span class="bg-white/20 px-2 py-0.5 rounded-full mx-1">KAPLEX30</span> • 30% DE DESCUENTO en vuelos del 30 de dic al 19 de ene ✈️
+  </div>
+
+  <!-- Header principal -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-violet-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+        <img src="logoo.png" onerror="this.src='https://placehold.co/80x80/4f46e5/ffffff?text=KT'" alt="Kuntur Travel Logo" class="h-10 w-10 rounded-xl object-cover shadow-md border border-violet-200" />
+        <div class="leading-tight">
+          <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-violet-700 to-blue-600 bg-clip-text text-transparent">KUNTUR</span>
+          <span class="block text-[10px] font-bold tracking-[0.2em] text-fuchsia-600 -mt-1">TRAVEL</span>
+        </div>
+      </a>
+
+      <!-- Menú escritorio -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#inicio" class="hover:text-violet-600 transition">Inicio</a>
+        <div class="relative group">
+          <button class="hover:text-violet-600 transition flex items-center gap-1 py-2">
+            Aerolíneas <i class="fa-solid fa-chevron-down text-[10px]"></i>
+          </button>
+          <div class="absolute left-0 top-full hidden group-hover:block bg-white rounded-2xl shadow-xl border border-violet-100 p-2 w-48 z-50">
+            <button onclick="filterByAirline('ALL')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-50 text-xs font-bold">Todas las aerolíneas</button>
+            <button onclick="filterByAirline('BoA')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-50 text-xs font-bold">BoA (Boliviana)</button>
+            <button onclick="filterByAirline('EcoJet')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-50 text-xs font-bold">EcoJet</button>
+            <button onclick="filterByAirline('LATAM')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-50 text-xs font-bold">LATAM Airlines</button>
+            <button onclick="filterByAirline('Avianca')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-50 text-xs font-bold">Avianca</button>
+          </div>
+        </div>
+        <a href="#vuelos" class="hover:text-violet-600 transition">Vuelos -30%</a>
+        <a href="#reservas" class="hover:text-violet-600 transition">Mis Reservas</a>
+      </nav>
+
+      <a href="https://wa.me/59164242297?text=Hola%20Kuntur%20Travel%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20vuelos%20con%20la%20promo%20KAPLEX30" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 transition shrink-0">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span class="hidden sm:inline">CONTACTO</span>
+        <span class="sm:hidden">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero promocional con KAPLEX -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-violet-900 via-indigo-900 to-blue-900 text-white pt-10 pb-20 sm:pt-14 sm:pb-24 px-4">
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-fuchsia-500/30 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-cyan-400/25 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25 text-xs font-extrabold tracking-wide text-cyan-200 mb-4">
+          <i class="fa-solid fa-fire text-amber-400"></i> ALIANZA OFICIAL CON KAPLEX • -30% OFF
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          Vuela por Bolivia y el mundo con <span class="bg-gradient-to-r from-fuchsia-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">30% de descuento</span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-violet-100 max-w-xl mx-auto lg:mx-0">
+          Compara y reserva vuelos de <strong>BoA, EcoJet, LATAM y Avianca</strong> en un solo lugar.
+          Promo válida del <strong>30 de diciembre al 19 de enero</strong>.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
+          <a href="#vuelos" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-pink-600 hover:from-fuchsia-600 hover:to-pink-700 text-white font-extrabold text-sm shadow-lg shadow-fuchsia-900/40 transition flex items-center gap-2">
+            <i class="fa-solid fa-plane-departure"></i> Ver vuelos en promo
+          </a>
+          <a href="#buscador" class="px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white font-bold text-sm transition">
+            Buscar mi ruta
+          </a>
+        </div>
+      </div>
+
+      <!-- Fotos flotantes de KAPLEX -->
+      <div class="lg:col-span-5 flex justify-center items-center relative h-64 sm:h-72 mt-4 lg:mt-0">
+        <div class="absolute left-2 sm:left-6 top-2 w-40 sm:w-48 h-48 sm:h-56 rounded-3xl overflow-hidden border-4 border-fuchsia-400 shadow-2xl shadow-fuchsia-900/50 animate-float-slow bg-slate-800">
+          <img src="kaplex1.jpg" onerror="this.src='https://placehold.co/300x360/7c3aed/ffffff?text=KAPLEX'" alt="KAPLEX Promo" class="w-full h-full object-cover" />
+          <div class="absolute bottom-2 inset-x-2 bg-slate-950/75 backdrop-blur rounded-xl px-2.5 py-1 text-center">
+            <p class="text-[11px] font-black text-cyan-300">KAPLEX RECOMIENDA</p>
+          </div>
+        </div>
+        <div class="absolute right-2 sm:right-6 bottom-0 w-40 sm:w-48 h-48 sm:h-56 rounded-3xl overflow-hidden border-4 border-cyan-400 shadow-2xl shadow-blue-900/50 animate-float-alt bg-slate-800">
+          <img src="kaplex2.jpg" onerror="this.src='https://placehold.co/300x360/2563eb/ffffff?text=KAPLEX+30%25'" alt="KAPLEX Descuento" class="w-full h-full object-cover" />
+          <div class="absolute top-2 right-2 bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white text-[10px] font-black px-2 py-1 rounded-full shadow">
+            -30% OFF
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buscador interactivo -->
+  <section id="buscador" class="max-w-7xl mx-auto px-4 sm:px-6 -mt-12 relative z-20">
+    <div class="bg-white rounded-3xl shadow-xl shadow-violet-200/60 border border-violet-100 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="inline-flex bg-violet-50 p-1 rounded-2xl border border-violet-100">
+          <button id="btnRoundtrip" onclick="setTripType('roundtrip')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow transition">Ida y vuelta</button>
+          <button id="btnOneway" onclick="setTripType('oneway')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-violet-700 transition">Solo ida</button>
+        </div>
+        <span class="text-xs font-bold text-violet-700 bg-violet-100 px-3 py-1 rounded-full">
+          <i class="fa-regular fa-calendar-check mr-1"></i>Promo online: 30 Dic 2026 - 19 Ene 2027
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1 uppercase">Aerolínea</label>
+          <select id="searchAirline" onchange="renderFlights()" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <option value="ALL">Todas las aerolíneas</option>
+            <option value="BoA">BoA (Boliviana de Aviación)</option>
+            <option value="EcoJet">EcoJet</option>
+            <option value="LATAM">LATAM Airlines</option>
+            <option value="Avianca">Avianca</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1 uppercase">Origen</label>
+          <select id="searchOrigin" onchange="renderFlights()" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <option value="ALL">Cualquier origen</option>
+            <option value="CBB">Cochabamba (CBB)</option>
+            <option value="LPB">La Paz (LPB)</option>
+            <option value="VVI">Santa Cruz (VVI)</option>
+            <option value="SRE">Sucre (SRE)</option>
+            <option value="TJA">Tarija (TJA)</option>
+            <option value="UYU">Uyuni (UYU)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1 uppercase">Destino</label>
+          <select id="searchDest" onchange="renderFlights()" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <option value="ALL">Cualquier destino</option>
+            <option value="LPB">La Paz (LPB)</option>
+            <option value="VVI">Santa Cruz (VVI)</option>
+            <option value="CBB">Cochabamba (CBB)</option>
+            <option value="SRE">Sucre (SRE)</option>
+            <option value="TJA">Tarija (TJA)</option>
+            <option value="TDD">Trinidad (TDD)</option>
+            <option value="UYU">Uyuni (UYU)</option>
+            <option value="CIJ">Cobija (CIJ)</option>
+            <option value="LIM">Lima (LIM)</option>
+            <option value="SCL">Santiago (SCL)</option>
+            <option value="BOG">Bogotá (BOG)</option>
+            <option value="EZE">Buenos Aires (EZE)</option>
+            <option value="MIA">Miami (MIA)</option>
+            <option value="MAD">Madrid (MAD)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1 uppercase">Fecha de ida</label>
+          <input id="searchDateOut" type="date" value="2027-01-05" onchange="checkDateRange()" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+        <div id="returnDateWrap">
+          <label class="block text-[11px] font-bold text-slate-500 mb-1 uppercase">Fecha de vuelta</label>
+          <input id="searchDateIn" type="date" value="2027-01-12" onchange="checkDateRange()" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+      </div>
+
+      <!-- Aviso si la fecha está fuera del rango 30 dic - 19 ene -->
+      <div id="outOfRangeBanner" class="hidden mt-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-amber-900">
+          <strong class="block text-amber-800"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Fecha fuera de la temporada online (30 Dic – 19 Ene)</strong>
+          Para consultar y reservar vuelos fuera de estas fechas, solicita atención personalizada con un asesor por WhatsApp.
+        </div>
+        <a id="outOfRangeWaLink" href="https://wa.me/59164242297" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold whitespace-nowrap shadow transition">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i>Pedir por WhatsApp (64242297)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chips deslizables estilo App Móvil -->
+  <section id="vuelos" class="max-w-7xl mx-auto px-4 sm:px-6 mt-8">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Vuelos con <span class="text-violet-600">-30% KAPLEX</span></h2>
+      <span id="flightCount" class="text-xs font-bold text-violet-700 bg-violet-100 px-3 py-1 rounded-full">0 vuelos</span>
+    </div>
+
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+      <button onclick="filterByAirline('ALL')" class="chip-btn px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow whitespace-nowrap">Todos</button>
+      <button onclick="filterByAirline('BoA')" class="chip-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-violet-200 text-slate-700 hover:bg-violet-50 whitespace-nowrap">BoA</button>
+      <button onclick="filterByAirline('EcoJet')" class="chip-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-violet-200 text-slate-700 hover:bg-violet-50 whitespace-nowrap">EcoJet</button>
+      <button onclick="filterByAirline('LATAM')" class="chip-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-violet-200 text-slate-700 hover:bg-violet-50 whitespace-nowrap">LATAM Airlines</button>
+      <button onclick="filterByAirline('Avianca')" class="chip-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-violet-200 text-slate-700 hover:bg-violet-50 whitespace-nowrap">Avianca</button>
+    </div>
+
+    <div id="flightsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Mis Reservas -->
+  <section id="reservas" class="max-w-7xl mx-auto px-4 sm:px-6 mt-12">
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
+      <i class="fa-solid fa-ticket text-violet-600 mr-2"></i>Mis Solicitudes de Reserva
+    </h2>
+    <div id="bookingsContainer" class="space-y-3"></div>
+  </section>
+
+  <!-- Modal de reserva (Paso 1: Datos | Paso 2: Aviso sin QR + WhatsApp) -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="sticky top-0 bg-gradient-to-r from-violet-700 to-blue-600 text-white px-5 py-4 flex items-center justify-between rounded-t-3xl">
+        <div>
+          <p id="modalStepLabel" class="text-[11px] font-bold uppercase tracking-wider text-cyan-200">Paso 1 de 2 • Datos del Pasajero</p>
+          <h3 id="modalTitle" class="text-lg font-extrabold">Completa tu reserva</h3>
+        </div>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <!-- Info rápida del vuelo -->
+        <div id="modalFlightSummary" class="bg-violet-50 border border-violet-100 rounded-2xl p-3.5 mb-4 text-xs sm:text-sm"></div>
+
+        <!-- PASO 1: Formulario completo -->
+        <div id="stepPassenger">
+          <div class="mb-4">
+            <label class="block text-xs font-extrabold text-slate-700 mb-2">Selecciona tu tarifa</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer border-2 border-violet-200 rounded-2xl p-2.5 text-center has-[:checked]:border-violet-600 has-[:checked]:bg-violet-50">
+                <input type="radio" name="fareTier" value="1" checked onchange="updateModalTotal()" class="sr-only" />
+                <span class="block text-xs font-extrabold">Ligera</span>
+                <span class="block text-[10px] text-slate-500">Mochila 8kg</span>
+              </label>
+              <label class="cursor-pointer border-2 border-violet-200 rounded-2xl p-2.5 text-center has-[:checked]:border-violet-600 has-[:checked]:bg-violet-50">
+                <input type="radio" name="fareTier" value="1.22" onchange="updateModalTotal()" class="sr-only" />
+                <span class="block text-xs font-extrabold">Clásica</span>
+                <span class="block text-[10px] text-slate-500">+ Maleta 23kg</span>
+              </label>
+              <label class="cursor-pointer border-2 border-violet-200 rounded-2xl p-2.5 text-center has-[:checked]:border-violet-600 has-[:checked]:bg-violet-50">
+                <input type="radio" name="fareTier" value="1.45" onchange="updateModalTotal()" class="sr-only" />
+                <span class="block text-xs font-extrabold">Flex</span>
+                <span class="block text-[10px] text-slate-500">Cambios gratis</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nombres *</label>
+              <input id="paxFirstName" type="text" placeholder="Ej. Juan Carlos" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-violet-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Apellidos *</label>
+              <input id="paxLastName" type="text" placeholder="Ej. Quispe Mamani" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-violet-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">CI / Pasaporte *</label>
+              <input id="paxDoc" type="text" placeholder="Ej. 8473621 LP" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-violet-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Pasajeros</label>
+              <select id="modalPaxCount" onchange="updateModalTotal()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-violet-500 focus:outline-none">
+                <option value="1">1 pasajero</option>
+                <option value="2">2 pasajeros</option>
+                <option value="3">3 pasajeros</option>
+                <option value="4">4 pasajeros</option>
+                <option value="5">5 pasajeros</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Correo electrónico *</label>
+              <input id="paxEmail" type="email" placeholder="correo@ejemplo.com" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-violet-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Celular / WhatsApp *</label>
+              <input id="paxPhone" type="tel" placeholder="Ej. 70012345" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-violet-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <p id="formError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mb-3"></p>
+
+          <div class="flex items-center justify-between bg-slate-50 rounded-2xl p-3.5 mb-4">
+            <span class="text-xs font-bold text-slate-600">Total con promo KAPLEX30:</span>
+            <span id="modalTotalDisplay" class="text-xl font-black text-violet-700">Bs 0</span>
+          </div>
+
+          <button onclick="goToWhatsAppStep()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center">
+            <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Continuar y finalizar por WhatsApp
+          </button>
+        </div>
+
+        <!-- PASO 2: Aviso sin QR - Solicitud directa por WhatsApp -->
+        <div id="stepPayment" class="hidden text-center">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 mb-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <p class="text-sm font-black uppercase text-amber-800 tracking-wide">Problemas temporales para generar el QR</p>
+            <p class="text-xs sm:text-sm text-amber-900 mt-1.5 leading-relaxed">
+              En este momento el sistema tiene inconvenientes para generar códigos QR en la página. Para completar tu compra y recibir tu pase de reserva, por favor solicita el pago y confirmación directamente a nuestra agencia de viajes por <strong>WhatsApp al 64242297</strong>.
+            </p>
+            <p class="text-2xl font-black text-emerald-700 mt-3" id="payAmountDisplay">Bs 0</p>
+          </div>
+
+          <div id="whatsappOrderPreview" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs text-slate-700 space-y-1.5 mb-5"></div>
+
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button onclick="showStep(1)" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i>Volver y editar
+            </button>
+            <a id="whatsappCheckoutLink" href="https://wa.me/59164242297" target="_blank" rel="noopener noreferrer" onclick="savePendingBooking()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center">
+              <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Enviar solicitud a WhatsApp (64242297)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de navegación inferior fija estilo App Móvil -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-violet-100 shadow-[0_-4px_20px_rgba(124,58,237,0.12)] px-2 py-1.5 flex items-center justify-around">
+    <a href="#inicio" class="flex flex-col items-center text-violet-700 px-3 py-1">
+      <i class="fa-solid fa-house text-base"></i>
+      <span class="text-[10px] font-bold mt-0.5">Inicio</span>
+    </a>
+    <a href="#vuelos" class="flex flex-col items-center text-slate-500 hover:text-violet-700 px-3 py-1">
+      <i class="fa-solid fa-plane text-base"></i>
+      <span class="text-[10px] font-bold mt-0.5">Vuelos</span>
+    </a>
+    <a href="#buscador" class="flex flex-col items-center -mt-5">
+      <span class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-blue-600 text-white shadow-lg flex items-center justify-center text-[10px] font-black border-4 border-white">-30%</span>
+      <span class="text-[10px] font-extrabold text-violet-700 mt-0.5">KAPLEX</span>
+    </a>
+    <a href="#reservas" class="flex flex-col items-center text-slate-500 hover:text-violet-700 px-3 py-1">
+      <i class="fa-solid fa-ticket text-base"></i>
+      <span class="text-[10px] font-bold mt-0.5">Reservas</span>
+    </a>
+    <a href="https://wa.me/59164242297?text=Hola%20Kuntur%20Travel%2C%20necesito%20ayuda%20con%20un%20pasaje" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center text-emerald-600 px-3 py-1">
+      <i class="fa-brands fa-whatsapp text-lg"></i>
+      <span class="text-[10px] font-bold mt-0.5">Asesor</span>
+    </a>
+  </nav>
+
+  <script>
+    const ADVISOR_WHATSAPP = '59164242297';
+    const PROMO_START = '2026-12-30';
+    const PROMO_END = '2027-01-19';
+
+    // Base de datos extensa de vuelos (30 Dic 2026 - 19 Ene 2027) con -30% KAPLEX
+    const flightsDB = [
+      { id: 1, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-640', origin: 'CBB', originCity: 'Cochabamba', dest: 'LPB', destCity: 'La Paz', dep: '06:30', arr: '07:15', duration: '45m', stops: 'Directo', origPrice: 450, promoPrice: 324 },
+      { id: 2, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-644', origin: 'CBB', originCity: 'Cochabamba', dest: 'VVI', destCity: 'Santa Cruz', dep: '08:00', arr: '08:50', duration: '50m', stops: 'Directo', origPrice: 522, promoPrice: 365 },
+      { id: 3, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-612', origin: 'LPB', originCity: 'La Paz', dest: 'VVI', destCity: 'Santa Cruz', dep: '09:15', arr: '10:20', duration: '1h 05m', stops: 'Directo', origPrice: 702, promoPrice: 491 },
+      { id: 4, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-678', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LPB', destCity: 'La Paz', dep: '14:40', arr: '15:45', duration: '1h 05m', stops: 'Directo', origPrice: 702, promoPrice: 491 },
+      { id: 5, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-520', origin: 'CBB', originCity: 'Cochabamba', dest: 'SRE', destCity: 'Sucre', dep: '11:10', arr: '11:50', duration: '40m', stops: 'Directo', origPrice: 414, promoPrice: 290 },
+      { id: 6, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-532', origin: 'LPB', originCity: 'La Paz', dest: 'TJA', destCity: 'Tarija', dep: '16:20', arr: '17:25', duration: '1h 05m', stops: 'Directo', origPrice: 648, promoPrice: 454 },
+      { id: 7, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-304', origin: 'LPB', originCity: 'La Paz', dest: 'UYU', destCity: 'Uyuni', dep: '07:45', arr: '08:40', duration: '55m', stops: 'Directo', origPrice: 621, promoPrice: 435 },
+      { id: 8, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-762', origin: 'VVI', originCity: 'Santa Cruz', dest: 'EZE', destCity: 'Buenos Aires', dep: '10:30', arr: '14:15', duration: '3h 45m', stops: 'Directo', origPrice: 2205, promoPrice: 1544 },
+      { id: 9, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-766', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MIA', destCity: 'Miami', dep: '22:00', arr: '05:30', duration: '6h 30m', stops: 'Directo', origPrice: 4320, promoPrice: 3024 },
+      { id: 10, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'OB-776', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '20:15', arr: '12:45', duration: '11h 30m', stops: 'Directo', origPrice: 5850, promoPrice: 4095 },
+      { id: 11, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: '8J-102', origin: 'CBB', originCity: 'Cochabamba', dest: 'LPB', destCity: 'La Paz', dep: '07:15', arr: '08:05', duration: '50m', stops: 'Directo', origPrice: 441, promoPrice: 309 },
+      { id: 12, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: '8J-204', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '10:00', arr: '10:55', duration: '55m', stops: 'Directo', origPrice: 558, promoPrice: 391 },
+      { id: 13, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: '8J-308', origin: 'VVI', originCity: 'Santa Cruz', dest: 'CIJ', destCity: 'Cobija', dep: '13:30', arr: '14:55', duration: '1h 25m', stops: 'Directo', origPrice: 855, promoPrice: 598 },
+      { id: 14, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: '8J-412', origin: 'LPB', originCity: 'La Paz', dest: 'SRE', destCity: 'Sucre', dep: '15:20', arr: '16:15', duration: '55m', stops: 'Directo', origPrice: 540, promoPrice: 378 },
+      { id: 15, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: '8J-516', origin: 'TJA', originCity: 'Tarija', dest: 'VVI', destCity: 'Santa Cruz', dep: '17:50', arr: '18:45', duration: '55m', stops: 'Directo', origPrice: 576, promoPrice: 403 },
+      { id: 16, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'LA-2401', origin: 'LPB', originCity: 'La Paz', dest: 'LIM', destCity: 'Lima', dep: '06:10', arr: '07:05', duration: '1h 55m', stops: 'Directo', origPrice: 1665, promoPrice: 1166 },
+      { id: 17, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'LA-2405', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '05:45', arr: '07:20', duration: '2h 35m', stops: 'Directo', origPrice: 1890, promoPrice: 1323 },
+      { id: 18, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'LA-891', origin: 'LPB', originCity: 'La Paz', dest: 'SCL', destCity: 'Santiago', dep: '12:15', arr: '16:30', duration: '3h 15m', stops: '1 escala', origPrice: 2340, promoPrice: 1638 },
+      { id: 19, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'LA-895', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SCL', destCity: 'Santiago', dep: '18:10', arr: '22:05', duration: '2h 55m', stops: 'Directo', origPrice: 2160, promoPrice: 1512 },
+      { id: 20, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'AV-248', origin: 'LPB', originCity: 'La Paz', dest: 'BOG', destCity: 'Bogotá', dep: '04:30', arr: '07:25', duration: '3h 55m', stops: 'Directo', origPrice: 2430, promoPrice: 1701 },
+      { id: 21, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'AV-252', origin: 'VVI', originCity: 'Santa Cruz', dest: 'BOG', destCity: 'Bogotá', dep: '05:10', arr: '08:25', duration: '4h 15m', stops: 'Directo', origPrice: 2565, promoPrice: 1796 },
+      { id: 22, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'AV-118', origin: 'LPB', originCity: 'La Paz', dest: 'MIA', destCity: 'Miami', dep: '04:30', arr: '13:45', duration: '8h 15m', stops: '1 escala BOG', origPrice: 3870, promoPrice: 2709 }
+,
+      { id: 23, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0023', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '05:30', arr: '06:25', duration: '55m', stops: 'Directo', origPrice: 585, promoPrice: 410 },
+      { id: 24, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0024', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '07:15', arr: '08:15', duration: '1h 00m', stops: 'Directo', origPrice: 616, promoPrice: 431 },
+      { id: 25, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0025', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '09:40', arr: '10:45', duration: '1h 05m', stops: 'Directo', origPrice: 648, promoPrice: 454 },
+      { id: 26, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0026', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '11:20', arr: '12:15', duration: '55m', stops: 'Directo', origPrice: 680, promoPrice: 475 },
+      { id: 27, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0027', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '13:45', arr: '14:45', duration: '1h 00m', stops: 'Directo', origPrice: 711, promoPrice: 498 },
+      { id: 28, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0028', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '15:30', arr: '16:35', duration: '1h 05m', stops: 'Directo', origPrice: 742, promoPrice: 520 },
+      { id: 29, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0029', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '17:50', arr: '18:45', duration: '55m', stops: 'Directo', origPrice: 774, promoPrice: 542 },
+      { id: 30, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0030', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '20:10', arr: '22:25', duration: '2h 15m', stops: '1 escala', origPrice: 806, promoPrice: 563 },
+      { id: 31, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0031', origin: 'CBB', originCity: 'Cochabamba', dest: 'TJA', destCity: 'Tarija', dep: '22:30', arr: '23:35', duration: '1h 05m', stops: 'Directo', origPrice: 837, promoPrice: 586 },
+      { id: 32, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0032', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '05:30', arr: '06:25', duration: '55m', stops: 'Directo', origPrice: 576, promoPrice: 403 },
+      { id: 33, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0033', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '07:15', arr: '08:15', duration: '1h 00m', stops: 'Directo', origPrice: 608, promoPrice: 425 },
+      { id: 34, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0034', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '09:40', arr: '10:45', duration: '1h 05m', stops: 'Directo', origPrice: 639, promoPrice: 447 },
+      { id: 35, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0035', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '11:20', arr: '12:15', duration: '55m', stops: 'Directo', origPrice: 670, promoPrice: 470 },
+      { id: 36, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0036', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '13:45', arr: '14:45', duration: '1h 00m', stops: 'Directo', origPrice: 702, promoPrice: 491 },
+      { id: 37, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0037', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '15:30', arr: '16:35', duration: '1h 05m', stops: 'Directo', origPrice: 734, promoPrice: 513 },
+      { id: 38, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0038', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '17:50', arr: '18:45', duration: '55m', stops: 'Directo', origPrice: 765, promoPrice: 536 },
+      { id: 39, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0039', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '20:10', arr: '21:10', duration: '1h 00m', stops: 'Directo', origPrice: 796, promoPrice: 558 },
+      { id: 40, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0040', origin: 'CBB', originCity: 'Cochabamba', dest: 'TDD', destCity: 'Trinidad', dep: '22:30', arr: '23:35', duration: '1h 05m', stops: 'Directo', origPrice: 828, promoPrice: 580 },
+      { id: 41, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0041', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '05:30', arr: '06:30', duration: '1h 00m', stops: 'Directo', origPrice: 711, promoPrice: 498 },
+      { id: 42, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0042', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '07:15', arr: '08:20', duration: '1h 05m', stops: 'Directo', origPrice: 742, promoPrice: 520 },
+      { id: 43, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0043', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '09:40', arr: '10:50', duration: '1h 10m', stops: 'Directo', origPrice: 774, promoPrice: 542 },
+      { id: 44, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0044', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '11:20', arr: '12:20', duration: '1h 00m', stops: 'Directo', origPrice: 806, promoPrice: 563 },
+      { id: 45, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0045', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '13:45', arr: '14:50', duration: '1h 05m', stops: 'Directo', origPrice: 837, promoPrice: 586 },
+      { id: 46, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0046', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '15:30', arr: '16:40', duration: '1h 10m', stops: 'Directo', origPrice: 868, promoPrice: 608 },
+      { id: 47, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0047', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '17:50', arr: '18:50', duration: '1h 00m', stops: 'Directo', origPrice: 900, promoPrice: 630 },
+      { id: 48, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0048', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '20:10', arr: '21:15', duration: '1h 05m', stops: 'Directo', origPrice: 932, promoPrice: 652 },
+      { id: 49, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0049', origin: 'CBB', originCity: 'Cochabamba', dest: 'UYU', destCity: 'Uyuni', dep: '22:30', arr: '23:40', duration: '1h 10m', stops: 'Directo', origPrice: 963, promoPrice: 674 },
+      { id: 50, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0050', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '05:30', arr: '06:15', duration: '45m', stops: 'Directo', origPrice: 522, promoPrice: 365 },
+      { id: 51, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0051', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '07:15', arr: '08:05', duration: '50m', stops: 'Directo', origPrice: 554, promoPrice: 387 },
+      { id: 52, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0052', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '09:40', arr: '10:35', duration: '55m', stops: 'Directo', origPrice: 585, promoPrice: 410 },
+      { id: 53, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0053', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '11:20', arr: '12:05', duration: '45m', stops: 'Directo', origPrice: 616, promoPrice: 431 },
+      { id: 54, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0054', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '13:45', arr: '14:35', duration: '50m', stops: 'Directo', origPrice: 648, promoPrice: 454 },
+      { id: 55, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0055', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '15:30', arr: '16:25', duration: '55m', stops: 'Directo', origPrice: 680, promoPrice: 475 },
+      { id: 56, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0056', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '17:50', arr: '18:35', duration: '45m', stops: 'Directo', origPrice: 711, promoPrice: 498 },
+      { id: 57, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0057', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '20:10', arr: '22:15', duration: '2h 05m', stops: '1 escala', origPrice: 742, promoPrice: 520 },
+      { id: 58, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0058', origin: 'LPB', originCity: 'La Paz', dest: 'CBB', destCity: 'Cochabamba', dep: '22:30', arr: '23:25', duration: '55m', stops: 'Directo', origPrice: 774, promoPrice: 542 },
+      { id: 59, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0059', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '05:30', arr: '07:15', duration: '1h 45m', stops: 'Directo', origPrice: 1017, promoPrice: 712 },
+      { id: 60, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0060', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '07:15', arr: '09:05', duration: '1h 50m', stops: 'Directo', origPrice: 1048, promoPrice: 734 },
+      { id: 61, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0061', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '09:40', arr: '11:35', duration: '1h 55m', stops: 'Directo', origPrice: 1080, promoPrice: 756 },
+      { id: 62, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0062', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '11:20', arr: '13:05', duration: '1h 45m', stops: 'Directo', origPrice: 1112, promoPrice: 778 },
+      { id: 63, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0063', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '13:45', arr: '15:35', duration: '1h 50m', stops: 'Directo', origPrice: 1143, promoPrice: 800 },
+      { id: 64, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0064', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '15:30', arr: '17:25', duration: '1h 55m', stops: 'Directo', origPrice: 1174, promoPrice: 822 },
+      { id: 65, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0065', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '17:50', arr: '19:35', duration: '1h 45m', stops: 'Directo', origPrice: 1206, promoPrice: 844 },
+      { id: 66, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0066', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '20:10', arr: '22:00', duration: '1h 50m', stops: 'Directo', origPrice: 1238, promoPrice: 866 },
+      { id: 67, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0067', origin: 'LPB', originCity: 'La Paz', dest: 'CIJ', destCity: 'Cobija', dep: '22:30', arr: '00:25', duration: '1h 55m', stops: 'Directo', origPrice: 1269, promoPrice: 888 },
+      { id: 68, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0068', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '05:30', arr: '06:10', duration: '40m', stops: 'Directo', origPrice: 522, promoPrice: 365 },
+      { id: 69, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0069', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '07:15', arr: '08:00', duration: '45m', stops: 'Directo', origPrice: 554, promoPrice: 387 },
+      { id: 70, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0070', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '09:40', arr: '10:30', duration: '50m', stops: 'Directo', origPrice: 585, promoPrice: 410 },
+      { id: 71, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0071', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '11:20', arr: '12:00', duration: '40m', stops: 'Directo', origPrice: 616, promoPrice: 431 },
+      { id: 72, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0072', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '13:45', arr: '14:30', duration: '45m', stops: 'Directo', origPrice: 648, promoPrice: 454 },
+      { id: 73, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0073', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '15:30', arr: '16:20', duration: '50m', stops: 'Directo', origPrice: 680, promoPrice: 475 },
+      { id: 74, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0074', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '17:50', arr: '18:30', duration: '40m', stops: 'Directo', origPrice: 711, promoPrice: 498 },
+      { id: 75, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0075', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '20:10', arr: '20:55', duration: '45m', stops: 'Directo', origPrice: 742, promoPrice: 520 },
+      { id: 76, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0076', origin: 'LPB', originCity: 'La Paz', dest: 'ORU', destCity: 'Oruro', dep: '22:30', arr: '23:20', duration: '50m', stops: 'Directo', origPrice: 774, promoPrice: 542 },
+      { id: 77, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0077', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '05:30', arr: '06:25', duration: '55m', stops: 'Directo', origPrice: 720, promoPrice: 504 },
+      { id: 78, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0078', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '07:15', arr: '08:15', duration: '1h 00m', stops: 'Directo', origPrice: 752, promoPrice: 526 },
+      { id: 79, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0079', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '09:40', arr: '10:45', duration: '1h 05m', stops: 'Directo', origPrice: 783, promoPrice: 548 },
+      { id: 80, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0080', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '11:20', arr: '12:15', duration: '55m', stops: 'Directo', origPrice: 814, promoPrice: 571 },
+      { id: 81, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0081', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '13:45', arr: '14:45', duration: '1h 00m', stops: 'Directo', origPrice: 846, promoPrice: 592 },
+      { id: 82, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0082', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '15:30', arr: '16:35', duration: '1h 05m', stops: 'Directo', origPrice: 878, promoPrice: 614 },
+      { id: 83, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0083', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '17:50', arr: '18:45', duration: '55m', stops: 'Directo', origPrice: 909, promoPrice: 636 },
+      { id: 84, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0084', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '20:10', arr: '22:25', duration: '2h 15m', stops: '1 escala', origPrice: 940, promoPrice: 659 },
+      { id: 85, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0085', origin: 'VVI', originCity: 'Santa Cruz', dest: 'SRE', destCity: 'Sucre', dep: '22:30', arr: '23:35', duration: '1h 05m', stops: 'Directo', origPrice: 972, promoPrice: 680 },
+      { id: 86, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0086', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '05:30', arr: '06:30', duration: '1h 00m', stops: 'Directo', origPrice: 774, promoPrice: 542 },
+      { id: 87, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0087', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '07:15', arr: '08:20', duration: '1h 05m', stops: 'Directo', origPrice: 806, promoPrice: 563 },
+      { id: 88, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0088', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '09:40', arr: '10:50', duration: '1h 10m', stops: 'Directo', origPrice: 837, promoPrice: 586 },
+      { id: 89, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0089', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '11:20', arr: '12:20', duration: '1h 00m', stops: 'Directo', origPrice: 868, promoPrice: 608 },
+      { id: 90, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0090', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '13:45', arr: '14:50', duration: '1h 05m', stops: 'Directo', origPrice: 900, promoPrice: 630 },
+      { id: 91, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0091', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '15:30', arr: '16:40', duration: '1h 10m', stops: 'Directo', origPrice: 932, promoPrice: 652 },
+      { id: 92, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0092', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '17:50', arr: '18:50', duration: '1h 00m', stops: 'Directo', origPrice: 963, promoPrice: 674 },
+      { id: 93, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0093', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '20:10', arr: '21:15', duration: '1h 05m', stops: 'Directo', origPrice: 994, promoPrice: 697 },
+      { id: 94, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0094', origin: 'VVI', originCity: 'Santa Cruz', dest: 'TJA', destCity: 'Tarija', dep: '22:30', arr: '23:40', duration: '1h 10m', stops: 'Directo', origPrice: 1026, promoPrice: 718 },
+      { id: 95, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0095', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '05:30', arr: '07:20', duration: '1h 50m', stops: 'Directo', origPrice: 1854, promoPrice: 1298 },
+      { id: 96, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0096', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '07:15', arr: '09:10', duration: '1h 55m', stops: 'Directo', origPrice: 1886, promoPrice: 1319 },
+      { id: 97, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0097', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '09:40', arr: '11:40', duration: '2h 00m', stops: 'Directo', origPrice: 1917, promoPrice: 1342 },
+      { id: 98, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0098', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '11:20', arr: '13:10', duration: '1h 50m', stops: 'Directo', origPrice: 1948, promoPrice: 1364 },
+      { id: 99, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0099', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '13:45', arr: '15:40', duration: '1h 55m', stops: 'Directo', origPrice: 1980, promoPrice: 1386 },
+      { id: 100, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0100', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '15:30', arr: '17:30', duration: '2h 00m', stops: 'Directo', origPrice: 2012, promoPrice: 1408 },
+      { id: 101, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0101', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '17:50', arr: '19:40', duration: '1h 50m', stops: 'Directo', origPrice: 2043, promoPrice: 1430 },
+      { id: 102, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0102', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '20:10', arr: '22:05', duration: '1h 55m', stops: 'Directo', origPrice: 2074, promoPrice: 1453 },
+      { id: 103, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0103', origin: 'VVI', originCity: 'Santa Cruz', dest: 'ASU', destCity: 'Asunción', dep: '22:30', arr: '00:30', duration: '2h 00m', stops: 'Directo', origPrice: 2106, promoPrice: 1474 },
+      { id: 104, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0104', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '05:30', arr: '08:05', duration: '2h 35m', stops: 'Directo', origPrice: 2142, promoPrice: 1499 },
+      { id: 105, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0105', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '07:15', arr: '09:55', duration: '2h 40m', stops: 'Directo', origPrice: 2174, promoPrice: 1521 },
+      { id: 106, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0106', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '09:40', arr: '12:25', duration: '2h 45m', stops: 'Directo', origPrice: 2205, promoPrice: 1544 },
+      { id: 107, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0107', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '11:20', arr: '13:55', duration: '2h 35m', stops: 'Directo', origPrice: 2236, promoPrice: 1566 },
+      { id: 108, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0108', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '13:45', arr: '16:25', duration: '2h 40m', stops: 'Directo', origPrice: 2268, promoPrice: 1588 },
+      { id: 109, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0109', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '15:30', arr: '18:15', duration: '2h 45m', stops: 'Directo', origPrice: 2300, promoPrice: 1609 },
+      { id: 110, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0110', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '17:50', arr: '20:25', duration: '2h 35m', stops: 'Directo', origPrice: 2331, promoPrice: 1632 },
+      { id: 111, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0111', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '20:10', arr: '00:05', duration: '3h 55m', stops: '1 escala', origPrice: 2362, promoPrice: 1653 },
+      { id: 112, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0112', origin: 'VVI', originCity: 'Santa Cruz', dest: 'LIM', destCity: 'Lima', dep: '22:30', arr: '01:15', duration: '2h 45m', stops: 'Directo', origPrice: 2394, promoPrice: 1676 },
+      { id: 113, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0113', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '05:30', arr: '09:00', duration: '3h 30m', stops: 'Directo', origPrice: 2700, promoPrice: 1890 },
+      { id: 114, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0114', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '07:15', arr: '10:50', duration: '3h 35m', stops: 'Directo', origPrice: 2732, promoPrice: 1912 },
+      { id: 115, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0115', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '09:40', arr: '13:20', duration: '3h 40m', stops: 'Directo', origPrice: 2763, promoPrice: 1934 },
+      { id: 116, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0116', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '11:20', arr: '14:50', duration: '3h 30m', stops: 'Directo', origPrice: 2794, promoPrice: 1957 },
+      { id: 117, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0117', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '13:45', arr: '17:20', duration: '3h 35m', stops: 'Directo', origPrice: 2826, promoPrice: 1978 },
+      { id: 118, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0118', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '15:30', arr: '19:10', duration: '3h 40m', stops: 'Directo', origPrice: 2858, promoPrice: 2000 },
+      { id: 119, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0119', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '17:50', arr: '21:20', duration: '3h 30m', stops: 'Directo', origPrice: 2889, promoPrice: 2022 },
+      { id: 120, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0120', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '20:10', arr: '23:45', duration: '3h 35m', stops: 'Directo', origPrice: 2920, promoPrice: 2045 },
+      { id: 121, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0121', origin: 'LPB', originCity: 'La Paz', dest: 'EZE', destCity: 'Buenos Aires', dep: '22:30', arr: '02:10', duration: '3h 40m', stops: 'Directo', origPrice: 2952, promoPrice: 2066 },
+      { id: 122, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0122', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '05:30', arr: '17:00', duration: '11h 30m', stops: 'Directo', origPrice: 6318, promoPrice: 4423 },
+      { id: 123, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0123', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '07:15', arr: '18:50', duration: '11h 35m', stops: 'Directo', origPrice: 6350, promoPrice: 4444 },
+      { id: 124, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0124', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '09:40', arr: '21:20', duration: '11h 40m', stops: 'Directo', origPrice: 6381, promoPrice: 4467 },
+      { id: 125, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0125', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '11:20', arr: '22:50', duration: '11h 30m', stops: 'Directo', origPrice: 6412, promoPrice: 4489 },
+      { id: 126, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0126', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '13:45', arr: '01:20', duration: '11h 35m', stops: 'Directo', origPrice: 6444, promoPrice: 4511 },
+      { id: 127, airline: 'BoA', airlineName: 'Boliviana de Aviación', flightNo: 'SIM-0127', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '15:30', arr: '03:10', duration: '11h 40m', stops: 'Directo', origPrice: 6476, promoPrice: 4532 },
+      { id: 128, airline: 'EcoJet', airlineName: 'EcoJet', flightNo: 'SIM-0128', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '17:50', arr: '05:20', duration: '11h 30m', stops: 'Directo', origPrice: 6507, promoPrice: 4555 },
+      { id: 129, airline: 'LATAM', airlineName: 'LATAM Airlines', flightNo: 'SIM-0129', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '20:10', arr: '07:45', duration: '11h 35m', stops: 'Directo', origPrice: 6538, promoPrice: 4577 },
+      { id: 130, airline: 'Avianca', airlineName: 'Avianca', flightNo: 'SIM-0130', origin: 'VVI', originCity: 'Santa Cruz', dest: 'MAD', destCity: 'Madrid', dep: '22:30', arr: '10:10', duration: '11h 40m', stops: 'Directo', origPrice: 6570, promoPrice: 4599 }
+    ];
+
+    if (flightsDB.length !== 130 || new Set(flightsDB.map(f => f.id)).size !== 130) {
+      console.error('La base de datos debe contener 130 vuelos con IDs únicos.');
+    }
+
+    const state = {
+      tripType: 'roundtrip',
+      selectedFlight: null,
+      bookings: JSON.parse(localStorage.getItem('kuntur_bookings') || '[]')
+    };
+
+    const airlineBadgeColors = {
+      BoA: 'bg-blue-100 text-blue-800',
+      EcoJet: 'bg-cyan-100 text-cyan-800',
+      LATAM: 'bg-fuchsia-100 text-fuchsia-800',
+      Avianca: 'bg-rose-100 text-rose-800'
+    };
+
+    function setTripType(type) {
+      state.tripType = type;
+      const btnRT = document.getElementById('btnRoundtrip');
+      const btnOW = document.getElementById('btnOneway');
+      const retWrap = document.getElementById('returnDateWrap');
+      if (type === 'roundtrip') {
+        btnRT.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow transition';
+        btnOW.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-violet-700 transition';
+        retWrap.classList.remove('hidden');
+      } else {
+        btnOW.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow transition';
+        btnRT.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-violet-700 transition';
+        retWrap.classList.add('hidden');
+      }
+      checkDateRange();
+    }
+
+    function checkDateRange() {
+      const outVal = document.getElementById('searchDateOut').value;
+      const inVal = document.getElementById('searchDateIn').value;
+      const banner = document.getElementById('outOfRangeBanner');
+      const outInvalid = outVal && (outVal < PROMO_START || outVal > PROMO_END);
+      const inInvalid = state.tripType === 'roundtrip' && inVal && (inVal < PROMO_START || inVal > PROMO_END);
+
+      if (outInvalid || inInvalid) {
+        banner.classList.remove('hidden');
+        const msg = `Hola Kuntur Travel, quiero consultar un vuelo fuera del rango 30 Dic - 19 Ene.\nFecha ida: ${outVal}${state.tripType === 'roundtrip' ? '\nFecha vuelta: ' + inVal : ''}`;
+        document.getElementById('outOfRangeWaLink').href = `https://wa.me/${ADVISOR_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function filterByAirline(airline) {
+      document.getElementById('searchAirline').value = airline;
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        const match = (airline === 'ALL' && btn.textContent === 'Todos') || btn.textContent.includes(airline);
+        btn.className = match
+          ? 'chip-btn px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow whitespace-nowrap'
+          : 'chip-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-violet-200 text-slate-700 hover:bg-violet-50 whitespace-nowrap';
+      });
+      renderFlights();
+      document.getElementById('vuelos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderFlights() {
+      const air = document.getElementById('searchAirline').value;
+      const orig = document.getElementById('searchOrigin').value;
+      const dest = document.getElementById('searchDest').value;
+
+      const filtered = flightsDB.filter(f =>
+        (air === 'ALL' || f.airline === air) &&
+        (orig === 'ALL' || f.origin === orig) &&
+        (dest === 'ALL' || f.dest === dest)
+      );
+
+      document.getElementById('flightCount').textContent = `${filtered.length} vuelos`;
+      const grid = document.getElementById('flightsGrid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center border border-violet-100">
+          <p class="font-bold text-slate-700">No encontramos vuelos con esos filtros.</p>
+          <button onclick="filterByAirline('ALL');document.getElementById('searchOrigin').value='ALL';document.getElementById('searchDest').value='ALL';renderFlights();" class="mt-3 px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">Ver todos los vuelos</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => `
+        <article class="bg-white rounded-3xl border border-violet-100 shadow-sm hover:shadow-xl hover:shadow-violet-200/50 transition p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${airlineBadgeColors[f.airline] || 'bg-slate-100 text-slate-700'}">${f.airline} • ${f.flightNo}</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white">-30% KAPLEX</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 my-3">
+              <div>
+                <p class="text-xl font-black text-slate-900">${f.dep}</p>
+                <p class="text-xs font-bold text-violet-700">${f.origin}</p>
+                <p class="text-[11px] text-slate-500">${f.originCity}</p>
+              </div>
+              <div class="flex-1 text-center px-2">
+                <p class="text-[10px] font-bold text-slate-400">${f.duration}</p>
+                <div class="border-t-2 border-dashed border-violet-200 my-1 relative">
+                  <i class="fa-solid fa-plane text-violet-500 text-xs bg-white px-1 -top-2 relative"></i>
+                </div>
+                <p class="text-[10px] font-semibold text-emerald-600">${f.stops}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xl font-black text-slate-900">${f.arr}</p>
+                <p class="text-xs font-bold text-violet-700">${f.dest}</p>
+                <p class="text-[11px] text-slate-500">${f.destCity}</p>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-end justify-between gap-3">
+            <div>
+              <p class="text-[11px] line-through text-slate-400 font-semibold">Antes Bs ${f.origPrice.toLocaleString('es-BO')}</p>
+              <p class="text-2xl font-black bg-gradient-to-r from-violet-700 to-blue-600 bg-clip-text text-transparent">Bs ${f.promoPrice.toLocaleString('es-BO')}</p>
+            </div>
+            <button onclick="openBooking(${f.id})" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-700 hover:to-blue-700 text-white text-xs font-extrabold shadow-md transition">
+              Reservar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openBooking(id) {
+      state.selectedFlight = flightsDB.find(f => f.id === id);
+      if (!state.selectedFlight) return;
+      const f = state.selectedFlight;
+      document.getElementById('modalFlightSummary').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="font-extrabold text-violet-900">${f.airlineName} (${f.flightNo})</p>
+            <p class="text-xs text-slate-600">${f.originCity} (${f.origin}) → ${f.destCity} (${f.dest}) • ${f.dep} - ${f.arr}</p>
+          </div>
+          <span class="text-xs font-black bg-fuchsia-100 text-fuchsia-700 px-2.5 py-1 rounded-full">-30% OFF</span>
+        </div>
+      `;
+      updateModalTotal();
+      showStep(1);
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    function getCalculatedTotal() {
+      const f = state.selectedFlight;
+      if (!f) return 0;
+      const mult = parseFloat(document.querySelector('input[name="fareTier"]:checked').value);
+      const pax = parseInt(document.getElementById('modalPaxCount').value, 10);
+      const tripMult = state.tripType === 'roundtrip' ? 1.85 : 1;
+      return Math.round(f.promoPrice * mult * pax * tripMult);
+    }
+
+    function updateModalTotal() {
+      document.getElementById('modalTotalDisplay').textContent = `Bs ${getCalculatedTotal().toLocaleString('es-BO')}`;
+    }
+
+    function showStep(step) {
+      document.getElementById('stepPassenger').classList.toggle('hidden', step !== 1);
+      document.getElementById('stepPayment').classList.toggle('hidden', step !== 2);
+      document.getElementById('modalStepLabel').textContent = step === 1 ? 'Paso 1 de 2 • Datos del Pasajero' : 'Paso 2 de 2 • Confirmación por WhatsApp';
+      document.getElementById('modalTitle').textContent = step === 1 ? 'Completa tu reserva' : 'Solicitar pago por WhatsApp';
+    }
+
+    function goToWhatsAppStep() {
+      const first = document.getElementById('paxFirstName').value.trim();
+      const last = document.getElementById('paxLastName').value.trim();
+      const doc = document.getElementById('paxDoc').value.trim();
+      const email = document.getElementById('paxEmail').value.trim();
+      const phone = document.getElementById('paxPhone').value.trim();
+      const err = document.getElementById('formError');
+
+      if (!first || !last || !doc || !email || !phone) {
+        err.textContent = 'Por favor completa todos los campos obligatorios (*) para continuar.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      const f = state.selectedFlight;
+      const total = getCalculatedTotal();
+      const paxCount = document.getElementById('modalPaxCount').value;
+      const mult = document.querySelector('input[name="fareTier"]:checked').value;
+      const fareName = mult === '1' ? 'Ligera' : mult === '1.22' ? 'Clásica (+23kg)' : 'Flex (Cambios gratis)';
+      const dateOut = document.getElementById('searchDateOut').value;
+      const dateIn = document.getElementById('searchDateIn').value;
+      const tripLabel = state.tripType === 'roundtrip' ? `Ida y vuelta (Vuelta: ${dateIn})` : 'Solo ida';
+
+      document.getElementById('payAmountDisplay').textContent = `Bs ${total.toLocaleString('es-BO')}`;
+      document.getElementById('whatsappOrderPreview').innerHTML = `
+        <p class="font-extrabold text-slate-900 mb-1"><i class="fa-solid fa-clipboard-list text-violet-600 mr-1.5"></i>Resumen de tu solicitud:</p>
+        <p><strong>Aerolínea y vuelo:</strong> ${f.airlineName} (${f.flightNo})</p>
+        <p><strong>Ruta:</strong> ${f.originCity} (${f.origin}) → ${f.destCity} (${f.dest}) • ${f.stops}</p>
+        <p><strong>Fecha de ida:</strong> ${dateOut} • ${f.dep} / ${f.arr}</p>
+        <p><strong>Tipo de viaje:</strong> ${tripLabel}</p>
+        <p><strong>Tarifa:</strong> ${fareName} • <strong>Pasajeros:</strong> ${paxCount}</p>
+        <p><strong>Pasajero titular:</strong> ${first} ${last} (CI/Pas: ${doc})</p>
+        <p><strong>Contacto:</strong> ${phone} • ${email}</p>
+        <p class="pt-1.5 border-t border-slate-200 font-bold text-emerald-700">Total con promo KAPLEX30 (-30%): Bs ${total.toLocaleString('es-BO')}</p>
+      `;
+
+      const msg = [
+        'Hola *Kuntur Travel*, quiero confirmar mi reserva de vuelo (el sistema indicó problemas para generar el QR en la página):',
+        '',
+        `✈️ *Vuelo:* ${f.airlineName} (${f.flightNo})`,
+        `📍 *Ruta:* ${f.originCity} (${f.origin}) → ${f.destCity} (${f.dest})`,
+        `📅 *Fecha ida:* ${dateOut} (${f.dep} - ${f.arr})`,
+        `🔁 *Tipo de viaje:* ${tripLabel}`,
+        `🎫 *Tarifa:* ${fareName}`,
+        `👥 *Pasajeros:* ${paxCount}`,
+        `👤 *Titular:* ${first} ${last}`,
+        `🪪 *CI / Pasaporte:* ${doc}`,
+        `📧 *Correo:* ${email}`,
+        `📱 *Teléfono:* ${phone}`,
+        `🏷️ *Promo:* KAPLEX30 (-30% OFF)`,
+        `💰 *Total a pagar:* Bs ${total.toLocaleString('es-BO')}`,
+        '',
+        'Por favor envíenme los datos de pago para confirmar mi boleto. ¡Gracias!'
+      ].join('\n');
+
+      document.getElementById('whatsappCheckoutLink').href = `https://wa.me/${ADVISOR_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      showStep(2);
+    }
+
+    function savePendingBooking() {
+      const f = state.selectedFlight;
+      if (!f) return;
+      const booking = {
+        pnr: 'KT' + Math.random().toString(36).substring(2, 6).toUpperCase(),
+        airline: f.airline,
+        flightNo: f.flightNo,
+        origin: f.origin,
+        originCity: f.originCity,
+        dest: f.dest,
+        destCity: f.destCity,
+        dep: f.dep,
+        dateOut: document.getElementById('searchDateOut').value,
+        fullName: `${document.getElementById('paxFirstName').value.trim()} ${document.getElementById('paxLastName').value.trim()}`,
+        doc: document.getElementById('paxDoc').value.trim(),
+        total: getCalculatedTotal()
+      };
+      state.bookings.unshift(booking);
+      localStorage.setItem('kuntur_bookings', JSON.stringify(state.bookings));
+      renderBookings();
+    }
+
+    function renderBookings() {
+      const container = document.getElementById('bookingsContainer');
+      if (!state.bookings.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-violet-100 p-6 text-center text-sm text-slate-500">Aún no tienes solicitudes enviadas. Elige un vuelo arriba para reservar por WhatsApp.</div>`;
+        return;
+      }
+      container.innerHTML = state.bookings.map(b => {
+        const reMsg = `Hola *Kuntur Travel*, consulto sobre mi solicitud *${b.pnr}*:%0AVuelo: ${b.airline} ${b.flightNo}%0ARuta: ${b.originCity} → ${b.destCity}%0AFecha: ${b.dateOut} ${b.dep}%0APasajero: ${b.fullName} (CI: ${b.doc})%0ATotal: Bs ${b.total.toLocaleString('es-BO')}`;
+        return `
+          <div class="bg-white rounded-2xl border border-violet-100 p-4 shadow-sm flex items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-black px-2 py-0.5 rounded-md bg-violet-900 text-white">${b.pnr}</span>
+                <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Pendiente por WhatsApp</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900">${b.originCity} (${b.origin}) → ${b.destCity} (${b.dest})</p>
+              <p class="text-xs text-slate-500">${b.fullName} • ${b.dateOut} ${b.dep} • <strong>Bs ${b.total.toLocaleString('es-BO')}</strong></p>
+            </div>
+            <a href="https://wa.me/${ADVISOR_WHATSAPP}?text=${reMsg}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition shrink-0">
+              <i class="fa-brands fa-whatsapp mr-1 text-sm"></i>Enviar
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFlights();
+      renderBookings();
+      checkDateRange();
+    });
+  </script>
+</body>
+</html>
